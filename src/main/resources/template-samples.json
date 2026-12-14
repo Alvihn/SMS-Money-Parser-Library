@@ -1,0 +1,428 @@
+[
+  {
+    "templateId": "airtel.p2p_send",
+    "sender": "AirtelMoney",
+    "body": "SENT UGX 16,000 to JANE DOE on 256700000001. Fee UGX 500.0 Bal UGX 105,256. TID 112655268771. Send using MyAirtel App https://bit.ly/3ZgpiNw",
+    "expected": {"amount": "16000", "fee": "500.0", "balance": "105256", "currency": "UGX", "tid": "112655268771", "counterparty": "JANE DOE", "counterpartyRef": "256700000001"}
+  },
+  {
+    "templateId": "airtel.p2p_send",
+    "sender": "AirtelMoney",
+    "body": "SENT UGX 11,000 to PETER MUGISHA on 256700000002. Fee UGX 500.0 Bal UGX 749,866. TID 113143715364. Send using MyAirtel App https://bit.ly/3ZgpiNw",
+    "expected": {"amount": "11000", "fee": "500.0", "balance": "749866", "currency": "UGX", "tid": "113143715364", "counterparty": "PETER MUGISHA", "counterpartyRef": "256700000002"}
+  },
+  {
+    "templateId": "airtel.p2p_send",
+    "sender": "AirtelMoney",
+    "body": "SENT UGX 42,000 to JOHN   OKELLO on 256700000003. Fee UGX 500.0 Bal UGX 513,336. TID 113298041409. Send using MyAirtel App https://bit.ly/3ZgpiNw",
+    "expected": {"amount": "42000", "fee": "500.0", "balance": "513336", "currency": "UGX", "tid": "113298041409", "counterparty": "JOHN OKELLO", "counterpartyRef": "256700000003"}
+  },
+  {
+    "templateId": "airtel.international_send",
+    "sender": "AirtelMoney",
+    "body": "SENT UGX 117,300 equiv KES 3677.36 ( FX 0.03) to +254700000009 MARY WANJIKU on 28/09/2026. Fee UGX 1,000 New bal UGX 435,216 TID 126559559374",
+    "expected": {"amount": "117300", "fee": "1000", "balance": "435216", "currency": "UGX", "tid": "126559559374", "counterparty": "MARY WANJIKU", "counterpartyRef": "+254700000009", "date": "2026-09-28"}
+  },
+  {
+    "templateId": "airtel.merchant_payment",
+    "sender": "AirtelMoney",
+    "body": "PAID.TID 126576005067. UGX 2,000 to BUSINESS Charge UGX 0. Bal UGX 433,216. 28-September-2026 20:14",
+    "expected": {"amount": "2000", "balance": "433216", "currency": "UGX", "tid": "126576005067", "counterparty": "BUSINESS", "date": "2026-09-28", "time": "20:14"}
+  },
+  {
+    "templateId": "airtel.merchant_payment",
+    "sender": "AirtelMoney",
+    "body": "PAID.TID 126267139370. UGX 1,000 to BUSINESS Charge UGX 0. Bal UGX 58,516. 24-September-2026 20:18",
+    "expected": {"amount": "1000", "balance": "58516", "currency": "UGX", "tid": "126267139370", "counterparty": "BUSINESS", "date": "2026-09-24", "time": "20:18"}
+  },
+  {
+    "templateId": "airtel.bank_deposit",
+    "sender": "AirtelMoney",
+    "body": "Cash deposit of UGX 500,000 from PEARL BANK UGANDA LIMITED. Balance UGX 553,516. Trans ID:126545983991. Date 28-September-2026 14:34.",
+    "expected": {"amount": "500000", "balance": "553516", "currency": "UGX", "tid": "126545983991", "counterparty": "PEARL BANK UGANDA LIMITED", "date": "2026-09-28", "time": "14:34"}
+  },
+  {
+    "templateId": "airtel.bank_deposit",
+    "sender": "AirtelMoney",
+    "body": "Cash deposit of UGX 15,000 from PEARL BANK UGANDA LIMITED. Balance UGX 64,516. Trans ID:126033647954. Date 21-September-2026 18:12.",
+    "expected": {"amount": "15000", "balance": "64516", "currency": "UGX", "tid": "126033647954", "counterparty": "PEARL BANK UGANDA LIMITED", "date": "2026-09-21", "time": "18:12"}
+  },
+  {
+    "templateId": "mtn.cash_withdrawal",
+    "sender": "MTNMobMoney",
+    "body": "You have withdrawn UGX 30,000 on 2026-06-21 13:33:43. Fee: UGX 880, Tax: UGX 150. New balance: UGX 49260.2. Download MoMo App http://bit.ly/3KGlEJJ to get 500MBs",
+    "expected": {"amount": "30000", "fee": "880", "tax": "150", "balance": "49260.2", "currency": "UGX", "date": "2026-06-21", "time": "13:33"}
+  },
+  {
+    "templateId": "mtn.receive",
+    "sender": "MTNMobMoney",
+    "body": "You have received UGX 31000 from PEARL BANK UGANDA LIMITED . on 2026-06-20 13:50:55. fee:0. Reason: . New balance: UGX 80290. ID: 72512338829. Dial *165# or use the MoMo app to pay, borrow, invest and more.",
+    "expected": {"amount": "31000", "balance": "80290", "currency": "UGX", "tid": "72512338829", "counterparty": "PEARL BANK UGANDA LIMITED", "date": "2026-06-20", "time": "13:50"}
+  },
+  {
+    "templateId": "mtn.receive",
+    "sender": "MTNMobMoney",
+    "body": "You have received UGX 10 from MTN MoMo INTEREST PAYOUT on 2026-07-22 12:27:54. fee:0. Reason: . New balance: UGX 49270. ID: 73228916118. Dial *165# or use the MoMo app to pay, borrow, invest and more.",
+    "expected": {"amount": "10", "balance": "49270", "currency": "UGX", "tid": "73228916118", "counterparty": "MTN MoMo INTEREST PAYOUT", "date": "2026-07-22", "time": "12:27"}
+  },
+  {
+    "templateId": "mtn.bundle_purchase",
+    "sender": "MTN",
+    "body": "You have successfully subscribed to 1GB_1Day and charged 1000 shs.",
+    "expected": {"amount": "1000", "currency": "UGX", "counterparty": "1GB_1Day"}
+  },
+  {
+    "templateId": "mtn.bundle_purchase",
+    "sender": "MTN",
+    "body": "You have successfully subscribed to Daily_2.5GB_1day and charged 2000 shs.",
+    "expected": {"amount": "2000", "currency": "UGX", "counterparty": "Daily_2.5GB_1day"}
+  },
+  {
+    "templateId": "mtn.bundle_purchase",
+    "sender": "MTN",
+    "body": "You have successfully subscribed to Voice_ALL_net_500 and charged 500 shs.",
+    "expected": {"amount": "500", "currency": "UGX", "counterparty": "Voice_ALL_net_500"}
+  },
+  {
+    "templateId": "mtn.bundle_purchase",
+    "sender": "MTN",
+    "body": "You have successfully subscribed to Daily_70MB and charged 500 shs.",
+    "expected": {"amount": "500", "currency": "UGX", "counterparty": "Daily_70MB"}
+  },
+  {
+    "templateId": "pearlbank.debit",
+    "sender": "PearlBank",
+    "body": "UGX 105,000.00 debited from A/C 1**234 Through E-Banking. Date:28-09-2026 14:30:58",
+    "expected": {"amount": "105000.00", "currency": "UGX", "date": "2026-09-28", "time": "14:30"}
+  },
+  {
+    "templateId": "pearlbank.debit",
+    "sender": "PearlBank",
+    "body": "UGX 500,000.00 debited from A/C 1**234 Through E-Banking. Date:28-09-2026 14:31:35",
+    "expected": {"amount": "500000.00", "currency": "UGX", "date": "2026-09-28", "time": "14:31"}
+  },
+  {
+    "templateId": "card.topup",
+    "sender": "PrepaidCard",
+    "body": "SUCCESS. TID #886102. Your card *0000 has been loaded with UGX 100,000.00 on 06-07-2026 09:26. New card bal: 148,300.00.",
+    "expected": {"amount": "100000.00", "balance": "148300.00", "currency": "UGX", "tid": "886102", "counterpartyRef": "*0000", "date": "2026-07-06", "time": "09:26"}
+  },
+  {
+    "templateId": "card.topup",
+    "sender": "AirtelCard",
+    "body": "SUCCESS. TID #886117. Your card *0000 has been loaded with UGX 100,000.00 on 10-12-2026 11:03. New card bal: 165,858.00.",
+    "expected": {"amount": "100000.00", "balance": "165858.00", "currency": "UGX", "tid": "886117", "counterpartyRef": "*0000", "date": "2026-12-10", "time": "11:03"}
+  },
+  {
+    "templateId": "card.purchase",
+    "sender": "PrepaidCard",
+    "body": "SUCCESS! TID #886103 USD 20.00 STREAMBOX* SUB from your  card *0000 has been approved on 06-07-2026 00:37. Charge USD 20.00 Bal: 69,711.00.",
+    "expected": {"amount": "20.00", "balance": "69711.00", "currency": "USD", "tid": "886103", "counterparty": "STREAMBOX* SUB", "counterpartyRef": "*0000", "date": "2026-07-06", "time": "00:37"}
+  },
+  {
+    "templateId": "airtel.cash_in",
+    "sender": "AirtelMoney",
+    "body": "You have received UGX 15,000 from JANE DOE on 21/09/2026 18:12. Bal UGX 64,516. TID 126033647954",
+    "expected": {"amount": "15000", "balance": "64516", "currency": "UGX", "tid": "126033647954", "counterparty": "JANE DOE", "date": "2026-09-21", "time": "18:12"}
+  },
+  {
+    "templateId": "mtn.momo_pay",
+    "sender": "MTNMobMoney",
+    "body": "You have paid UGX 10,000 to SUPERMARKET. Fee: UGX 0, Tax: UGX 0. New balance: UGX 50,000. ID: 12345678.",
+    "expected": {"amount": "10000", "balance": "50000", "currency": "UGX", "tid": "12345678", "counterparty": "SUPERMARKET"}
+  },
+  {
+    "templateId": "mtn.p2p_send",
+    "sender": "MTNMobMoney",
+    "body": "UGX 20,000 sent to JOHN DOE (256770000000) on 2026-06-20 10:00:00. Fee: UGX 500, Tax: UGX 90. New balance: UGX 100,000. ID: 98765432.",
+    "expected": {"amount": "20000", "fee": "500", "tax": "90", "balance": "100000", "currency": "UGX", "tid": "98765432", "counterparty": "JOHN DOE", "counterpartyRef": "256770000000", "date": "2026-06-20", "time": "10:00"}
+  },
+  {
+    "templateId": "pearlbank.salary",
+    "sender": "PearlBank",
+    "body": "CR: Salary/Direct Credit of UGX 500,000. Bal UGX 1,000,000. Date:28-09-2026",
+    "expected": {"amount": "500000", "balance": "1000000", "currency": "UGX", "date": "2026-09-28"}
+  },
+  {
+    "templateId": "airtel.airtime_topup",
+    "sender": "AirtelMoney",
+    "body": "You have received Airtime Topup of UGX 1,000 from ALEX. Dial *185# for more AirtelMoney transactions.",
+    "expected": {"amount": "1000", "currency": "UGX", "counterparty": "ALEX"}
+  },
+  {
+    "templateId": "pearlbank.transfer_wallet",
+    "sender": "PearlBank",
+    "body": "You have successfully transferred UGX 100,000 from 4XXXXXXXXX000 to wallet 256XXXXXXXXX000. Reference No. T250311000000000417",
+    "expected": {"amount": "100000", "currency": "UGX", "tid": "T250311000000000417", "counterpartyRef": "256XXXXXXXXX000"}
+  },
+  {
+    "templateId": "airtel.cash_withdrawal",
+    "sender": "AirtelMoney",
+    "body": "WITHDRAWN. TID 109737286816. UGX50,000 with Agent ID: 10000001.Fee UGX 1,500.Tax UGX 250.Bal UGX 204,091. 13-February-2026 17:51.",
+    "expected": {"amount": "50000", "fee": "1500", "tax": "250", "balance": "204091", "currency": "UGX", "tid": "109737286816", "date": "2026-02-13", "time": "17:51"}
+  },
+  {
+    "templateId": "airtel.p2p_receive_detailed",
+    "sender": "AirtelMoney",
+    "body": "RECEIVED. TID 115228403877. UGX 6,000 from 700000011, SARAH DOE. Bal UGX 98,041.",
+    "expected": {"amount": "6000", "balance": "98041", "currency": "UGX", "tid": "115228403877", "counterparty": "SARAH DOE", "counterpartyRef": "700000011"}
+  },
+  {
+    "templateId": "airtel.gift_bundle",
+    "sender": "Airtel",
+    "body": "You have gifted 0700000012 BOONA Daily_1000 and charged 1,000shs.",
+    "expected": {"amount": "1000", "currency": "UGX", "counterparty": "BOONA Daily_1000", "counterpartyRef": "0700000012"}
+  },
+  {
+    "templateId": "airtel.topup_successful",
+    "sender": "AirtelMoney",
+    "body": "Topup successful: UGX 1,000 for 0700000012. Bal: UGX 156,841. Download App to Buy Airtime/Bundles OR to see bundle volume easily https://bit.ly/3ZgpiNw",
+    "expected": {"amount": "1000", "currency": "UGX", "counterpartyRef": "0700000012"}
+  },
+  {
+    "templateId": "airtel.account_debit",
+    "sender": "AirtelMoney",
+    "body": "You have been debited UGX 15,000. Fee UGX 500. Bal UGX 104,091. TID 110503920489.",
+    "expected": {"amount": "15000", "fee": "500", "balance": "104091", "currency": "UGX", "tid": "110503920489"}
+  },
+  {
+    "templateId": "airtel.am_global_pay_topup",
+    "sender": "AirtelMoney",
+    "body": "PAID UGX 100,000 to AM Global Pay Charge UGX 0, TID 120079943428. Bal UGX 55,186 Date: 06-July-2026 10:26. https://bit.ly/3ZgpiNw",
+    "expected": {"amount": "100000", "balance": "55186", "currency": "UGX", "tid": "120079943428", "counterparty": "AM Global Pay", "date": "2026-07-06", "time": "10:26"}
+  },
+  {
+    "templateId": "nssf.contribution_credit",
+    "sender": "NSSF",
+    "body": "Dear JOHN DOE , Your NSSF account has been credited with UGX 100000 for 4/2026. Provisional balance: UGX 200000.",
+    "expected": {"amount": "100000", "balance": "200000", "currency": "UGX", "counterparty": "JOHN DOE"}
+  },
+  {
+    "templateId": "airtel.interest_payment",
+    "sender": "AirtelMoney",
+    "body": "RECEIVED. TID 121010507178. UGX 2,222 from AIRTEL MONEY. Bal UGX 126,883. Remarks : INTEREST PAYMENT",
+    "expected": {"amount": "2222", "balance": "126883", "currency": "UGX", "tid": "121010507178", "counterparty": "AIRTEL MONEY"}
+  },
+  {
+    "templateId": "airtel.international_send",
+    "sender": "AirtelMoney",
+    "body": "You have sent UGX 117,300 equivalent to KES 3,677.36 to +254700000009 MARY WANJIKU on Sep 28, 2026, 2:41:11 PM New bal UGX 435,216 Ref 126559559374",
+    "expected": {"amount": "117300", "balance": "435216", "currency": "UGX", "tid": "126559559374", "counterparty": "MARY WANJIKU", "counterpartyRef": "+254700000009", "date": "2026-09-28", "time": "14:41"}
+  },
+  {
+    "templateId": "mtn.cash_withdrawal_agent",
+    "sender": "MTNMobMoney",
+    "body": "You have withdrawn UGX 50,000 from Agent 123456. Fee: UGX 1,500, Tax: UGX 250. New balance: UGX 204,091.",
+    "expected": {"amount": "50000", "fee": "1500", "tax": "250", "balance": "204091", "currency": "UGX"}
+  },
+  {
+    "templateId": "mtn.bank_deposit",
+    "sender": "MTNMobMoney",
+    "body": "You have deposited UGX 100,000 from bank Standard Chartered. New balance: UGX 255,791.",
+    "expected": {"amount": "100000", "balance": "255791", "currency": "UGX", "counterparty": "Standard Chartered"}
+  },
+  {
+    "templateId": "mtn.account_debit",
+    "sender": "MTNMobMoney",
+    "body": "You have been debited UGX 20,000. Fee: UGX 500. New balance: UGX 235,291.",
+    "expected": {"amount": "20000", "fee": "500", "balance": "235291", "currency": "UGX"}
+  },
+  {
+    "templateId": "mtn.withdrawal_request",
+    "sender": "MTNMobMoney",
+    "body": "Y'ello. You have requested a withdrawal of UGX 30,000 from AGENT DOE . Dial *165# and select My Approvals to authorize the transaction.The total fee is UGX 1,030 inclusive of 0.5 percent tax.Transaction ID 41137025463.",
+    "expected": {"amount": "30000", "fee": "1030", "currency": "UGX", "tid": "41137025463", "counterparty": "AGENT DOE"}
+  },
+  {
+    "templateId": "pearlbank.credit_branch",
+    "sender": "PEARLBANK",
+    "body": "UGX 500,000.00 credited to A/C 1**234 From MAIN BRANCH Date:26-08-2026 14:03:17. Pay your bills anytime with our Banking App.",
+    "expected": {"amount": "500000.00", "currency": "UGX", "counterparty": "MAIN BRANCH", "date": "2026-08-26", "time": "14:03"}
+  },
+  {
+    "templateId": "utility.uedcl_token",
+    "sender": "UEDCL",
+    "body": "UEDCL has received UGX 100,000 for Ref: 10000000001 .Light Token: 11112222333344445555, APC : APCUG000000000000001 for JOHN DOE. 2026-05-05 21:08:27",
+    "expected": {"amount": "100000", "currency": "UGX", "tid": "10000000001", "counterparty": "JOHN DOE", "date": "2026-05-05", "time": "21:08"}
+  },
+  {
+    "templateId": "utility.uedcl_token.airtel",
+    "sender": "AirtelMoney",
+    "body": "UEDCL has received UGX 100,000 for Ref: 10000000001 .Light Token: 11112222333344445555, APC : APCUG000000000000001 for JOHN DOE. 2026-05-05 21:08:27",
+    "expected": {"amount": "100000", "currency": "UGX", "tid": "10000000001", "counterparty": "JOHN DOE", "date": "2026-05-05", "time": "21:08"}
+  },
+  {
+    "templateId": "utility.uedcl_token.mtn",
+    "sender": "MTNMobMoney",
+    "body": "UEDCL has received UGX 100,000 for Ref: 10000000001 .Light Token: 11112222333344445555, APC : APCUG000000000000001 for JOHN DOE. 2026-05-05 21:08:27",
+    "expected": {"amount": "100000", "currency": "UGX", "tid": "10000000001", "counterparty": "JOHN DOE", "date": "2026-05-05", "time": "21:08"}
+  },
+  {
+    "templateId": "ke.mpesa.paybill",
+    "sender": "MPESA",
+    "body": "TLC3D4E5F6 Confirmed. Ksh2,000.00 sent to KPLC PREPAID for account 54000000001 on 16/3/26 at 8:12 AM New M-PESA balance is Ksh724.50. Transaction cost, Ksh13.00.Amount you can transact within the day is 497,500.00.",
+    "expected": {"amount": "2000.00", "fee": "13.00", "balance": "724.50", "currency": "KES", "tid": "TLC3D4E5F6", "counterparty": "KPLC PREPAID", "date": "2026-03-16", "time": "08:12"}
+  },
+  {
+    "templateId": "ke.mpesa.paybill",
+    "sender": "MPESA",
+    "body": "TLC3D4E5F7 Confirmed. Ksh1,250.00 paid to NAIROBI WATER for account ACC-778 on 2/4/26 at 11:05 PM. New M-PESA balance is Ksh9,140.00. Transaction cost, Ksh0.00.",
+    "expected": {"amount": "1250.00", "fee": "0", "balance": "9140.00", "counterparty": "NAIROBI WATER", "date": "2026-04-02", "time": "23:05"}
+  },
+  {
+    "templateId": "ke.mpesa.till",
+    "sender": "MPESA",
+    "body": "TLD4E5F6G7 Confirmed. Ksh350.00 paid to MAMA PIMA GROCERS. on 16/3/26 at 1:20 PM.New M-PESA balance is Ksh374.50. Transaction cost, Ksh0.00.",
+    "expected": {"amount": "350.00", "fee": "0", "balance": "374.50", "counterparty": "MAMA PIMA GROCERS", "date": "2026-03-16", "time": "13:20"}
+  },
+  {
+    "templateId": "ke.mpesa.sent",
+    "sender": "MPESA",
+    "body": "TLB2C3D4E5 Confirmed. Ksh500.00 sent to MARY WANJIKU 0722***845 on 15/3/26 at 6:05 PM. New M-PESA balance is Ksh2,737.50. Transaction cost, Ksh13.00. Amount you can transact within the day is 499,500.00.",
+    "expected": {"amount": "500.00", "fee": "13.00", "balance": "2737.50", "tid": "TLB2C3D4E5", "counterparty": "MARY WANJIKU", "counterpartyRef": "0722***845", "date": "2026-03-15", "time": "18:05"}
+  },
+  {
+    "templateId": "ke.mpesa.sent",
+    "sender": "MPESA",
+    "body": "TLB2C3D4E6 Confirmed. Ksh80.00 sent to OTIENO ODHIAMBO 0700000001 on 9/1/26 at 7:45 AM. New M-PESA balance is Ksh1,020.00. Transaction cost, Ksh0.00.",
+    "expected": {"amount": "80.00", "counterparty": "OTIENO ODHIAMBO", "counterpartyRef": "0700000001", "date": "2026-01-09", "time": "07:45"}
+  },
+  {
+    "templateId": "ke.mpesa.received",
+    "sender": "MPESA",
+    "body": "TLA1B2C3D4 Confirmed.You have received Ksh1,500.00 from JOHN KAMAU 0722***712 on 14/3/26 at 9:41 AM New M-PESA balance is Ksh3,250.50. Earn interest daily on Ziidi MMF.",
+    "expected": {"amount": "1500.00", "balance": "3250.50", "tid": "TLA1B2C3D4", "counterparty": "JOHN KAMAU", "counterpartyRef": "0722***712", "date": "2026-03-14", "time": "09:41"}
+  },
+  {
+    "templateId": "ke.mpesa.received",
+    "sender": "MPESA",
+    "body": "Congratulations! TLA1B2C3D5 confirmed. You have received Ksh250.00 from AKINYI ACHIENG 0700000002 on 3/2/26 at 4:10 PM. New M-PESA balance is Ksh900.00.",
+    "expected": {"amount": "250.00", "balance": "900.00", "counterparty": "AKINYI ACHIENG", "counterpartyRef": "0700000002", "date": "2026-02-03", "time": "16:10"}
+  },
+  {
+    "templateId": "ke.mpesa.withdraw",
+    "sender": "MPESA",
+    "body": "TLE5F6G7H8 Confirmed.on 17/3/26 at 10:02 AMWithdraw Ksh1,000.00 from 300100 - JUA KALI AGENTS KAWANGWARE New M-PESA balance is Ksh2,374.50. Transaction cost, Ksh29.00.",
+    "expected": {"amount": "1000.00", "fee": "29.00", "balance": "2374.50", "counterparty": "JUA KALI AGENTS KAWANGWARE", "counterpartyRef": "300100", "date": "2026-03-17", "time": "10:02"}
+  },
+  {
+    "templateId": "ke.mpesa.airtime",
+    "sender": "MPESA",
+    "body": "TLF6G7H8I9 confirmed.You bought Ksh100.00 of airtime on 17/3/26 at 7:30 PM.New M-PESA balance is Ksh2,274.50. Transaction cost, Ksh0.00.",
+    "expected": {"amount": "100.00", "balance": "2274.50", "date": "2026-03-17", "time": "19:30"}
+  },
+  {
+    "templateId": "ke.mpesa.airtime",
+    "sender": "MPESA",
+    "body": "TLF6G7H8J0 confirmed.You bought Ksh50.00 of airtime for 254700000003 on 18/3/26 at 8:00 AM.New M-PESA balance is Ksh2,224.50. Transaction cost, Ksh0.00.",
+    "expected": {"amount": "50.00", "counterpartyRef": "254700000003", "balance": "2224.50"}
+  },
+  {
+    "templateId": "ke.mpesa.airtime_short",
+    "sender": "MPESA",
+    "body": "TLF6G7H8K1 Confirmed. Ksh20.00 airtime purchased on 19/3/26 at 12:15 PM. New M-PESA balance is Ksh2,204.50.",
+    "expected": {"amount": "20.00", "balance": "2204.50", "time": "12:15"}
+  },
+  {
+    "templateId": "gh.mtn.payment_received",
+    "sender": "MobileMoney",
+    "body": "Payment received for GHS 36.00 from KWESI ANNAN Current Balance: GHS 36.00 . Available Balance: GHS 36.00. Reference: Rent. Transaction ID: 51200000001. TRANSACTION FEE: 0.00",
+    "expected": {"amount": "36.00", "balance": "36.00", "tid": "51200000001", "counterparty": "KWESI ANNAN", "currency": "GHS", "fee": "0"}
+  },
+  {
+    "templateId": "gh.mtn.payment",
+    "sender": "MobileMoney",
+    "body": "Payment for GHS36.00 to Sika Quick Loan .Current Balance: GHS 0.00. Transaction Id: 51200000002. Fee charged: GHS0.00,Tax Charged 0.Download the MoMo App for a Faster & Easier Experience.",
+    "expected": {"amount": "36.00", "balance": "0.00", "fee": "0", "tax": "0", "tid": "51200000002", "counterparty": "Sika Quick Loan"}
+  },
+  {
+    "templateId": "gh.mtn.cash_out",
+    "sender": "MobileMoney",
+    "body": "Cash Out made for GHS40.00 to ADOM ELECTRICALS . Current Balance: GHS22.10 Financial Transaction Id: 10400000001. Cash-out fee is charged automatically from your MTN MoMo wallet. Please do not pay any fees to the Agent. Thank you for using MTN MobileMoney. Fee charged: GHS0.40.",
+    "expected": {"amount": "40.00", "balance": "22.10", "fee": "0.40", "tid": "10400000001", "counterparty": "ADOM ELECTRICALS"}
+  },
+  {
+    "templateId": "gh.mtn.cash_in",
+    "sender": "MobileMoney",
+    "body": "Cash In received for GHS 300.00 from ADOM ELECTRICALS . Current Balance GHS 322.10 Available Balance GHS 322.10. Transaction ID: 10400000002. Fee charged: GHS 0. Cash in (Deposit) is a free transaction on MTN Mobile Money.",
+    "expected": {"amount": "300.00", "balance": "322.10", "fee": "0", "tid": "10400000002", "counterparty": "ADOM ELECTRICALS"}
+  },
+  {
+    "templateId": "gh.mtn.cash_in",
+    "sender": "MobileMoney",
+    "body": "Cash In received for GHS 75.50 from GRACE BEAUTY SALON. Current Balance GHS 75.92 Available Balance GHS 75.92. Transaction ID: 10400000003. Fee charged: GHS 0.",
+    "expected": {"amount": "75.50", "balance": "75.92", "counterparty": "GRACE BEAUTY SALON"}
+  },
+  {
+    "templateId": "gh.mtn.sent_other_network",
+    "sender": "MobileMoney",
+    "body": "Your payment of GHS 150.00 to VODAFONE PUSH has been completed at 2026-03-12 08:15:42. Your new balance: GHS 820.45. Fee was GHS 1.00 Tax was GHS 0.00. Reference: YAW MENSAH, 233500000001,1. Financial Transaction Id: 40100000001. External Transaction Id: 40100000001.",
+    "expected": {"amount": "150.00", "balance": "820.45", "fee": "1.00", "tax": "0.00", "tid": "40100000001", "counterparty": "VODAFONE PUSH", "date": "2026-03-12", "time": "08:15"}
+  },
+  {
+    "templateId": "gh.telecel.sent",
+    "sender": "T-CASH",
+    "body": "0000010000000001 Confirmed. GHS25.00 sent to 0240000001 - KWAME BOATENG on MTN MOBILE MONEY on 2026-01-15 at 14:22:08. Your Telecel Cash balance is GHS180.45. You were charged GHS0.13. Your E-levy charge is GHS0.00. Do more with Telecel Cash! Reference: Lunch .",
+    "expected": {"amount": "25.00", "fee": "0.13", "tax": "0.00", "balance": "180.45", "tid": "0000010000000001", "counterparty": "KWAME BOATENG", "counterpartyRef": "0240000001", "date": "2026-01-15", "time": "14:22"}
+  },
+  {
+    "templateId": "gh.telecel.sent",
+    "sender": "T-CASH",
+    "body": "0000010000000002 Confirmed. GHS70.00 sent to 0500000002 - ESI QUAYE on 2026-01-05 at 21:14:09. Your Telecel Cash balance is GHS90.25. You were charged GHS0.00. Your E-levy charge is GHS0.00. Do more with Telecel Cash! Reference: Rent.",
+    "expected": {"amount": "70.00", "balance": "90.25", "counterparty": "ESI QUAYE", "counterpartyRef": "0500000002"}
+  },
+  {
+    "templateId": "gh.telecel.received_other_network",
+    "sender": "T-CASH",
+    "body": "0000010000000003 Confirmed. You have received GHS150.00 from MTN MOBILE MONEY with transaction reference: Transfer From: 233540000003-AMA OWUSU  on 2026-01-14 at 09:05:44. Your Telecel Cash balance is GHS205.58. . Stay alert. Never share your PIN or OTP with anyone.",
+    "expected": {"amount": "150.00", "balance": "205.58", "counterparty": "AMA OWUSU", "counterpartyRef": "233540000003", "date": "2026-01-14"}
+  },
+  {
+    "templateId": "gh.telecel.received",
+    "sender": "T-CASH",
+    "body": "0000010000000004 Confirmed. You have received GHS45.00 from 233200000004 - KOJO ANSAH on 2026-01-07 at 11:02:51. Your Telecel Cash balance is GHS135.25. Reference: 1. Stay alert.",
+    "expected": {"amount": "45.00", "balance": "135.25", "counterparty": "KOJO ANSAH", "counterpartyRef": "233200000004", "time": "11:02"}
+  },
+  {
+    "templateId": "gh.telecel.cash_in",
+    "sender": "T-CASH",
+    "body": "0000010000000005 Confirmed. On 2026-02-08 at 15:10:31, a deposit of GHS80.00 was made to your account from ABENA PROVISIONS VENTURES . Your balance is GHS80.37. Stay alert.",
+    "expected": {"amount": "80.00", "balance": "80.37", "counterparty": "ABENA PROVISIONS VENTURES", "date": "2026-02-08", "time": "15:10"}
+  },
+  {
+    "templateId": "gh.telecel.airtime",
+    "sender": "T-CASH",
+    "body": "0000010000000006 Confirmed. You bought GHS30.00 of airtime for 233200000005 on 2026-02-08 at 15:52:07. Your Telecel Cash balance is GHS50.37.",
+    "expected": {"amount": "30.00", "balance": "50.37", "counterpartyRef": "233200000005"}
+  },
+  {
+    "templateId": "ng.access.debit",
+    "sender": "",
+    "body": "Debit Amt: NGN2,500.00 Acct: 019****922 Desc: Transfer to CHIOMA OKAFOR Date: 03/01/2026 Avail Bal: NGN32.92 Total Bal: NGN32.92",
+    "expected": {"amount": "2500.00", "balance": "32.92", "currency": "NGN", "counterparty": "Transfer to CHIOMA OKAFOR", "date": "2026-01-03"}
+  },
+  {
+    "templateId": "ng.gtbank.debit",
+    "sender": "",
+    "body": "Acct: 046****887 Amt: NGN500.00 DR Desc: Airtime Purchase Avail Bal: NGN21.68 Date: 17/Jan/2026 18:20",
+    "expected": {"amount": "500.00", "balance": "21.68", "counterparty": "Airtime Purchase", "date": "2026-01-17", "time": "18:20"}
+  },
+  {
+    "templateId": "ng.gtbank.debit",
+    "sender": "",
+    "body": "Acct: 046****887 Amt: NGN1,200.00 DR Desc: POS PURCHASE LAGOS Avail Bal: NGN-1,178.32 Date: 18/Jan/2026 09:03",
+    "expected": {"amount": "1200.00", "balance": "-1178.32", "counterparty": "POS PURCHASE LAGOS"}
+  },
+  {
+    "templateId": "in.bank.debit_ecs",
+    "sender": "",
+    "body": "INR 2000 debited from A/c no. XX3423 on 05-02-26 07:27:11 IST at ECS PAY. Avl Bal- INR 2343.23.",
+    "expected": {"amount": "2000", "balance": "2343.23", "currency": "INR", "counterparty": "ECS PAY", "date": "2026-02-05", "time": "07:27"}
+  },
+  {
+    "templateId": "in.bank.debit_ecs",
+    "sender": "",
+    "body": "INR 1,499.00 debited from A/c no. XX9081 on 11-03-26 22:10:45 IST at NETFLIX COM. Avl Bal- INR -320.50.",
+    "expected": {"amount": "1499.00", "balance": "-320.50", "counterparty": "NETFLIX COM"}
+  }
+]

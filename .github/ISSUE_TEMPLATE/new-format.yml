@@ -1,0 +1,63 @@
+name: New message format
+description: A mobile money or bank SMS the parser doesn't understand yet
+title: "Format: <provider> <kind of message>"
+labels: ["new format"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please anonymise every message before you paste it.** Replace names, phone numbers,
+        balances and transaction IDs with made-up ones. `./gradlew cli --args="anonymise --file my-messages.tsv"`
+        does it for you on your own computer.
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: Kenya
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      placeholder: Safaricom M-PESA
+    validations:
+      required: true
+  - type: input
+    id: sender
+    attributes:
+      label: Sender name shown on the phone
+      description: Exactly as your messages app shows it, such as MPESA or MobileMoney.
+      placeholder: MPESA
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of transaction is it?
+      options:
+        - Money sent to a person
+        - Money received from a person
+        - Payment to a shop or till
+        - Bill payment
+        - Cash withdrawal
+        - Cash deposit
+        - Airtime or bundle
+        - Bank debit or credit alert
+        - Card transaction
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: messages
+    attributes:
+      label: Anonymised messages
+      description: Two or three examples if you have them, one per line. Keep the wording and punctuation exactly as they arrived.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I replaced every real name, phone number, balance and transaction ID.
+          required: true

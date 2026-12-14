@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Alvihn/sms-money-parser-library/schema/template-samples.schema.json",
+  "title": "sms-money-parser-library sample messages",
+  "description": "Made-up or anonymised messages each template must parse, with the values they must parse to.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "templateId",
+      "sender",
+      "body",
+      "expected"
+    ],
+    "properties": {
+      "templateId": {
+        "type": "string"
+      },
+      "sender": {
+        "type": "string",
+        "description": "Empty when the template's sender ID isn't confirmed yet."
+      },
+      "body": {
+        "type": "string"
+      },
+      "expected": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "fee": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "tax": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "balance": {
+            "type": "string",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "tid": {
+            "type": "string"
+          },
+          "counterparty": {
+            "type": "string"
+          },
+          "counterpartyRef": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Alvihn/sms-money-parser-library/schema/parser-templates.schema.json",
+  "title": "sms-money-parser-library templates",
+  "description": "A list of templates. Each one turns one SMS format into a transaction. See docs/template-format.md.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "account",
+      "senderIds",
+      "kind",
+      "direction",
+      "pattern"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$",
+        "description": "Unique id: country.provider.format for new templates, e.g. ke.mpesa.sent."
+      },
+      "country": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "description": "ISO 3166 country code of the provider."
+      },
+      "provider": {
+        "type": "string",
+        "description": "Display name of the provider, e.g. \"Safaricom M-PESA (Kenya)\"."
+      },
+      "account": {
+        "type": "string",
+        "description": "Which account the message is about, e.g. MPESA. Messages with the same account share balances."
+      },
+      "senderIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Sender IDs that are trusted for this format. Empty means not confirmed yet: matches come back as UNVERIFIED_SENDER."
+      },
+      "kind": {
+        "enum": [
+          "P2P_SEND",
+          "P2P_RECEIVE",
+          "AIRTEL_MONEY",
+          "MTN_MOMO",
+          "SALARY",
+          "MTN_DEPOSIT",
+          "AIRTEL_DEPOSIT",
+          "INTERNATIONAL_SEND",
+          "INTERNATIONAL_RECEIVE",
+          "MERCHANT_PAYMENT",
+          "CASH_WITHDRAWAL",
+          "WALLET_DEPOSIT",
+          "BANK_DEBIT",
+          "BANK_CREDIT",
+          "CARD_TOPUP",
+          "CARD_PURCHASE",
+          "CARD_WITHDRAWAL",
+          "CASH_DEPOSIT",
+          "NSSF_DEPOSIT",
+          "NSSF_WITHDRAWAL",
+          "BUNDLE_PURCHASE",
+          "AIRTIME_PURCHASE",
+          "WITHDRAWAL_REQUEST",
+          "BILL_PAYMENT",
+          "BILL_RECEIPT",
+          "UNCLASSIFIED"
+        ],
+        "description": "What the message says happened."
+      },
+      "direction": {
+        "enum": [
+          "DEBIT",
+          "CREDIT"
+        ]
+      },
+      "currency": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$",
+        "default": "UGX",
+        "description": "Currency of the amount unless the pattern has a currency group."
+      },
+      "accountCurrency": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$",
+        "description": "Currency the account is kept in, when it differs from currency (a UGX card paying in USD)."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Java-style regex, matched from the start of the normalised message, case-insensitive. {NUM} stands for a number. Named groups: amount (required), currency, fee, tax, counterparty, counterpartyRef, tid, balance, date, foreignAmount, foreignCurrency; any other name goes to extras."
+      },
+      "dateFormat": {
+        "type": "string",
+        "description": "java.time pattern for the date group. Required when the pattern has a date group."
+      },
+      "extraDateFormats": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Other java.time patterns tried in order when dateFormat doesn't fit."
+      },
+      "notes": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string",
+        "description": "Where the wording comes from. Required for bundled templates outside Uganda."
+      },
+      "origin": {
+        "enum": [
+          "bundled",
+          "user"
+        ],
+        "default": "bundled"
+      },
+      "version": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      }
+    }
+  }
+}

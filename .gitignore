@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+hs_err_pid*.log
+replay_pid*.log
+# Never commit real SMS exports or database files
+*.db
+*.db-shm
+*.db-wal
+sms-export*/

@@ -1,0 +1,57 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kotlin:
+    name: Kotlin library
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run tests
+        run: ./gradlew test --console=plain
+      - name: Build the jars JitPack will publish
+        run: ./gradlew publishToMavenLocal --console=plain
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: build/reports/tests/test
+
+  ports:
+    name: Python and JavaScript ports, JSON Schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Templates and samples match the JSON Schema
+        run: |
+          pip install --quiet jsonschema==4.23.0
+          python -c "
+          import json, jsonschema
+          for schema, data in [('schema/parser-templates.schema.json', 'src/main/resources/parser-templates.json'),
+                               ('schema/template-samples.schema.json', 'src/main/resources/template-samples.json')]:
+              jsonschema.validate(json.load(open(data, encoding='utf-8')), json.load(open(schema, encoding='utf-8')))
+              print('valid:', data)
+          "
+      - name: Python port passes every sample
+        run: python -I ports/python/smsparser.py --check
+      - name: JavaScript port passes every sample
+        run: node ports/js/check.mjs

@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- New messages as they arrive. -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <!-- Only if you import messages already in the inbox. Leave it out if you don't. -->
+    <uses-permission android:name="android.permission.READ_SMS" />
+
+    <application>
+        <!--
+          Exported with the BROADCAST_SMS permission, so only the system can deliver to it.
+          Without that permission any app could send this receiver a fake "SMS".
+        -->
+        <receiver
+            android:name=".sms.IncomingSmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
