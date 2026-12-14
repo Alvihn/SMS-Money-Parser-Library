@@ -190,3 +190,7 @@ trust or replay checks, see [SECURITY.md](SECURITY.md).
 ## Licence
 
 [MIT](LICENSE)
+
+
+[![](https://jitpack.io/v/Alvihn/sms-money-parser-library.svg)](https://jitpack.io/#Alvihn/sms-money-parser-library)
+
